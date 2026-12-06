@@ -5,6 +5,7 @@ from typing import Dict
 from dateutil import tz
 
 from app.models.schemas import NatalChartRequest, NatalChartResponse, GeoLocation
+from app.services import astrology_core as core
 from app.services.astrology_core import (
     GeoLocation as CoreGeoLocation,
     HAVE_SWE, HAVE_SWE_FILES, SWISS_FLAGS, swe, house_sign_breakdown
@@ -37,6 +38,7 @@ class ChartService:
         else:
             SWISS_FLAGS = swe.FLG_MOSEPH | swe.FLG_SPEED
             HAVE_SWE_FILES = False
+        core.HAVE_SWE_FILES, core.SWISS_FLAGS = HAVE_SWE_FILES, SWISS_FLAGS
     
     def compute_natal_chart(self, request: NatalChartRequest) -> NatalChartResponse:
         """Compute a natal chart from the request."""
@@ -133,6 +135,7 @@ class ChartService:
         else:
             SWISS_FLAGS = swe.FLG_MOSEPH | swe.FLG_SPEED
             HAVE_SWE_FILES = False
+        core.HAVE_SWE_FILES, core.SWISS_FLAGS = HAVE_SWE_FILES, SWISS_FLAGS
 
         lons = planet_longitudes(dt_utc)
 
